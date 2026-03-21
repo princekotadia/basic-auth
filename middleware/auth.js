@@ -2,10 +2,11 @@ const jwt = require('jsonwebtoken')
 
 const authHeader = (req,res,next) => {
     const auth = req.headers['authorization']
+    console.log(req.headers)
 
     if(!auth || !auth.startsWith('Bearer ')) {
         return res.status(401).json({
-            message: "uth token expected"
+            message: "auth token expected"
         })
     }
     const token = auth.split(' ')[1];

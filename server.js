@@ -1,5 +1,6 @@
 const express = require("express");
 require("dotenv").config();
+const cookieParser = require("cookie-parser");
 
 const authRoutes = require("./routes/auth");
 
@@ -7,6 +8,8 @@ const app = express();
 
 // Middleware
 app.use(express.json());
+
+app.use(cookieParser());
 
 // Routes
 app.use("/api/auth", authRoutes);
